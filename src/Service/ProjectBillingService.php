@@ -22,6 +22,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 class ProjectBillingService
 {
     public const PROJECT_BILLING_VERSION_PREFIX = 'PB-';
+    private const PRODUCT_MAX_LENGTH = 255;
 
     public function __construct(
         private readonly ProjectBillingRepository $projectBillingRepository,
@@ -245,10 +246,10 @@ class ProjectBillingService
                     $productInvoiceEntry = (new InvoiceEntry())
                         ->setEntryType(InvoiceEntryTypeEnum::PRODUCT)
                         ->setDescription($productIssue->getDescription())
-                        ->setProduct(null === $invoiceEntryProductName
+                        ->setProduct($this->truncateProduct(null === $invoiceEntryProductName
                             ? $productName
                             : sprintf('%s: %s', $invoiceEntryProductName, $productName)
-                        )
+                        ))
                         ->setPrice($product->getPriceAsFloat())
                         ->setAmount($productIssue->getQuantity())
                         ->setTotalPrice($productIssue->getQuantity() * $product->getPriceAsFloat())
@@ -308,6 +309,16 @@ class ProjectBillingService
 
     public function getInvoiceEntryProduct(Issue $issue): string
     {
-        return $issue->getProjectTrackerKey().':'.preg_replace('/\(DEVSUPP-\d+\)/i', '', $issue->getName() ?? '');
+        return $this->truncateProduct($issue->getProjectTrackerKey().':'.preg_replace('/\(DEVSUPP-\d+\)/i', '', $issue->getName() ?? ''));
+    }
+
+    /**
+     * Cut the text to the length of the invoice_entry.product column.
+     *
+     * The SAP export uses only the first 40 characters, so the export does not lose data.
+     */
+    private function truncateProduct(string $product): string
+    {
+        return mb_substr($product, 0, self::PRODUCT_MAX_LENGTH);
     }
 }
