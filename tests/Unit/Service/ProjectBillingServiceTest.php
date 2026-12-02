@@ -24,19 +24,20 @@ use App\Service\ClientHelper;
 use App\Service\InvoiceEntryHelper;
 use App\Service\ProjectBillingService;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 class ProjectBillingServiceTest extends TestCase
 {
-    private ProjectBillingRepository $projectBillingRepository;
-    private BillingService $billingService;
-    private IssueRepository $issueRepository;
-    private ClientRepository $clientRepository;
-    private ClientHelper $clientHelper;
-    private EntityManagerInterface $entityManager;
-    private TranslatorInterface $translator;
-    private InvoiceEntryHelper $invoiceEntryHelper;
+    private ProjectBillingRepository&MockObject $projectBillingRepository;
+    private BillingService&MockObject $billingService;
+    private IssueRepository&MockObject $issueRepository;
+    private ClientRepository&MockObject $clientRepository;
+    private ClientHelper&MockObject $clientHelper;
+    private EntityManagerInterface&MockObject $entityManager;
+    private TranslatorInterface&MockObject $translator;
+    private InvoiceEntryHelper&MockObject $invoiceEntryHelper;
     private ProjectBillingService $service;
 
     protected function setUp(): void
@@ -536,5 +537,74 @@ class ProjectBillingServiceTest extends TestCase
         $result = $this->service->getInvoiceEntryProduct($issue);
 
         $this->assertEquals('KEY:Task ', $result);
+    }
+
+    public function testGetInvoiceEntryProductTruncatesLongName(): void
+    {
+        $issue = new Issue();
+        $issue->setName(str_repeat('æ', 300));
+        $issue->setProjectTrackerKey('PROJ-42');
+        $issue->setProjectTrackerId('1');
+        $issue->setLinkToIssue('https://example.com');
+
+        $result = $this->service->getInvoiceEntryProduct($issue);
+
+        $this->assertSame(255, mb_strlen($result));
+        $this->assertStringStartsWith('PROJ-42:æ', $result);
+    }
+
+    public function testCreateProjectBillingTruncatesProductEntryName(): void
+    {
+        $project = new Project();
+        $project->setName('Test');
+        $projectBilling = $this->createProjectBillingEntity($project);
+        $this->setEntityId($projectBilling, 1);
+
+        $client = new Client();
+        $client->setName('Client B');
+        $client->setType(ClientTypeEnum::EXTERNAL);
+        $this->setEntityId($client, 20);
+
+        $issue = new Issue();
+        $issue->setName(str_repeat('a', 255));
+        $issue->setProjectTrackerKey('PROJ-3');
+        $issue->setProjectTrackerId('300');
+        $issue->setLinkToIssue('https://example.com');
+
+        $product = new Product();
+        $product->setName('Widget');
+        $product->setPrice('100.00');
+        $product->setProject($project);
+
+        $issueProduct = new IssueProduct();
+        $issueProduct->setProduct($product);
+        $issueProduct->setQuantity(2.0);
+        $issueProduct->setDescription('Two widgets');
+        $issueProduct->setIsBilled(false);
+        $issue->addProduct($issueProduct);
+
+        $version = new Version();
+        $version->setName('PB-ClientB');
+        $version->setProjectTrackerId('v2');
+        $issue->addVersion($version);
+
+        $this->projectBillingRepository->method('find')->willReturn($projectBilling);
+        $this->issueRepository->method('getClosedIssuesFromInterval')->willReturn([$issue]);
+        $this->clientRepository->method('findOneBy')->willReturn($client);
+        $this->clientHelper->method('getStandardPrice')->willReturn(400.0);
+
+        $invoiceEntries = [];
+        $this->entityManager->method('persist')->willReturnCallback(function ($entity) use (&$invoiceEntries) {
+            if ($entity instanceof InvoiceEntry) {
+                $invoiceEntries[] = $entity;
+            }
+        });
+
+        $this->service->createProjectBilling(1);
+
+        $this->assertNotEmpty($invoiceEntries);
+        foreach ($invoiceEntries as $invoiceEntry) {
+            $this->assertLessThanOrEqual(255, mb_strlen($invoiceEntry->getProduct() ?? ''));
+        }
     }
 }
