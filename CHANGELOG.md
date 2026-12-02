@@ -8,9 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-* [PR-XXX](https://github.com/itk-dev/economics/pull/XXX)
-  Fixed a project billing failure on issues with long names. The invoice entry product is now cut
+* [PR-362](https://github.com/itk-dev/economics/pull/362)
+  * Fixed a project billing failure on issues with long names. The invoice entry product is now cut
   to 255 characters.
+* [PR-359](https://github.com/itk-dev/economics/pull/359)
+  * Checked RabbitMQ health on the server with `nc` every 10s instead of `rabbitmq-diagnostics` every second.
 * [PR-358](https://github.com/itk-dev/economics/pull/358)
   * Fixed the stray comma between the hidden-row chips in the planning, workload and
     invoicing-rate views.
