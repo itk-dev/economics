@@ -44,24 +44,36 @@ jobs:
   composer-validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Create docker network
         run: |
           docker network create frontend
 
       - run: |
-          docker compose run --rm --no-deps phpfpm composer validate --strict
+          docker compose run --rm phpfpm composer validate --strict
 
   composer-normalized:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Create docker network
         run: |
           docker network create frontend
 
       - run: |
-          docker compose run --rm --no-deps phpfpm composer install
-          docker compose run --rm --no-deps phpfpm composer normalize --dry-run
+          docker compose run --rm phpfpm composer install
+          docker compose run --rm phpfpm composer normalize --dry-run
+
+  composer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Create docker network
+        run: |
+          docker network create frontend
+
+      - run: |
+          docker compose run --rm phpfpm composer audit --locked

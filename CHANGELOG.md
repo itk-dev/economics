@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+* [PR-363](https://github.com/itk-dev/economics/pull/363)
+  * Composer upgrades.
+  * Raised the minimum PHP version to 8.4.
 * [PR-362](https://github.com/itk-dev/economics/pull/362)
   * Fixed a project billing failure on issues with long names. The invoice entry product is now cut
   to 255 characters.

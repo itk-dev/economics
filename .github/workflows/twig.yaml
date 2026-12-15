@@ -44,12 +44,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Create docker network
         run: |
           docker network create frontend
 
       - run: |
-          docker compose run --rm --no-deps phpfpm composer install
-          docker compose run --rm --no-deps phpfpm vendor/bin/twig-cs-fixer lint
+          docker compose run --rm phpfpm composer install
+          docker compose run --rm phpfpm vendor/bin/twig-cs-fixer lint

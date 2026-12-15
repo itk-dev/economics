@@ -2,8 +2,8 @@ import { Controller } from "@hotwired/stimulus";
 import postRequestHandler from "../helpers/postRequestHandler";
 
 const states = {
-    unsubscribed: "unsubscribed",
-    subscribed: "subscribed",
+  unsubscribed: "unsubscribed",
+  subscribed: "subscribed",
 };
 
 /**
@@ -13,12 +13,12 @@ const states = {
  * @returns {void}
  */
 function resetState(targets) {
-    Object.entries(targets).forEach(([type, target]) => {
-        if (type === "parent") {
-            return;
-        }
-        target.classList.add("hidden");
-    });
+  Object.entries(targets).forEach(([type, target]) => {
+    if (type === "parent") {
+      return;
+    }
+    target.classList.add("hidden");
+  });
 }
 
 /**
@@ -28,94 +28,94 @@ function resetState(targets) {
  * @param {object} targets - The targets to apply the state to.
  */
 function triggerState(state, targets) {
-    resetState(targets);
+  resetState(targets);
 
-    switch (state) {
-        case states.unsubscribed:
-            targets.unsubscribed.classList.remove("hidden");
-            break;
-        case states.subscribed:
-            targets.subscribed.classList.remove("hidden");
-            break;
-        case states.fetching:
-            targets.fetching.classList.remove("hidden");
-            break;
-        default:
-            // eslint-disable-next-line no-console
-            console.error("State not recognized");
-    }
+  switch (state) {
+    case states.unsubscribed:
+      targets.unsubscribed.classList.remove("hidden");
+      break;
+    case states.subscribed:
+      targets.subscribed.classList.remove("hidden");
+      break;
+    case states.fetching:
+      targets.fetching.classList.remove("hidden");
+      break;
+    default:
+      // eslint-disable-next-line no-console
+      console.error("State not recognized");
+  }
 }
 
 export default class extends Controller {
-    static targets = [
-        "actionButton",
-        "actionFetchingSubscription",
-        "actionUnsubscribed",
-        "actionSubscribed",
-        "menu",
-    ];
+  static targets = [
+    "actionButton",
+    "actionFetchingSubscription",
+    "actionUnsubscribed",
+    "actionSubscribed",
+    "menu",
+  ];
 
-    connect = () => {
-        const { targets, url, params } = this.getData();
+  connect = () => {
+    const { targets, url, params } = this.getData();
 
-        postRequestHandler(url, params).then((result) => {
-            this.handleFetchedData(result, targets);
-        });
+    postRequestHandler(url, params).then((result) => {
+      this.handleFetchedData(result, targets);
+    });
+  };
+
+  action = (e) => {
+    const { targets, url, params } = this.getData();
+    targets.menuTarget = this.menuTarget;
+
+    targets.menuTarget.classList.toggle("hidden");
+
+    const reportType = Object.keys(params)[0];
+    params[reportType].subscriptionType = e.target.dataset.subscriptiontype;
+
+    triggerState(states.fetching, targets);
+
+    postRequestHandler(url, params).then((result) => {
+      this.handleFetchedData(result, targets);
+    });
+  };
+
+  getData = () => {
+    const targets = {
+      parent: this.actionButtonTarget,
+      fetching: this.actionFetchingSubscriptionTarget,
+      unsubscribed: this.actionUnsubscribedTarget,
+      subscribed: this.actionSubscribedTarget,
     };
 
-    action = (e) => {
-        const { targets, url, params } = this.getData();
-        targets.menuTarget = this.menuTarget;
+    const data = targets.parent.dataset;
+    const { url } = data;
+    const params = JSON.parse(data.params);
 
-        targets.menuTarget.classList.toggle("hidden");
+    return { targets, url, params };
+  };
 
-        const reportType = Object.keys(params)[0];
-        params[reportType].subscriptionType = e.target.dataset.subscriptiontype;
+  // eslint-disable-next-line class-methods-use-this
+  handleFetchedData = (result, targets) => {
+    const newTargets = { ...targets };
 
-        triggerState(states.fetching, targets);
-
-        postRequestHandler(url, params).then((result) => {
-            this.handleFetchedData(result, targets);
-        });
-    };
-
-    getData = () => {
-        const targets = {
-            parent: this.actionButtonTarget,
-            fetching: this.actionFetchingSubscriptionTarget,
-            unsubscribed: this.actionUnsubscribedTarget,
-            subscribed: this.actionSubscribedTarget,
-        };
-
-        const data = targets.parent.dataset;
-        const { url } = data;
-        const params = JSON.parse(data.params);
-
-        return { targets, url, params };
-    };
-
-    // eslint-disable-next-line class-methods-use-this
-    handleFetchedData = (result, targets) => {
-        const newTargets = { ...targets };
-
-        if (result.status === 200) {
-            const { data } = result;
-            if (data.frequencies) {
-                triggerState(states.subscribed, targets);
-                newTargets.parent.dataset.frequencies = data.frequencies;
-            } else {
-                delete newTargets.parent.dataset.frequencies;
-                triggerState(states.unsubscribed, targets);
-            }
-        } else {
-            document.getElementById("subscribe-module").style.display = "none";
-        }
-    };
-
-    toggle() {
-        const targets = {
-            menuTarget: this.menuTarget,
-        };
-        targets.menuTarget.classList.toggle("hidden");
+    if (result.status === 200) {
+      const { data } = result;
+      if (data.frequencies) {
+        triggerState(states.subscribed, targets);
+        newTargets.parent.dataset.frequencies = data.frequencies;
+      } else {
+        delete newTargets.parent.dataset.frequencies;
+        triggerState(states.unsubscribed, targets);
+      }
+    } else {
+      document.getElementById("subscribe-module").style.display = "none";
     }
+  };
+
+  toggle() {
+    const targets = {
+      menuTarget: this.menuTarget,
+    };
+    targets.menuTarget.classList.toggle("hidden");
+  }
 }

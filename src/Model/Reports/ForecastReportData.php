@@ -8,7 +8,7 @@ class ForecastReportData
 {
     public float $totalInvoiced = 0;
     public float $totalInvoicedAndRecorded = 0;
-    /** @var ArrayCollection<string, ForecastReportProjectData> */
+    /** @var ArrayCollection<int, ForecastReportProjectData> */
     public ArrayCollection $projects;
 
     public function __construct()

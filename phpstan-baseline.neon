@@ -3487,12 +3487,6 @@ parameters:
 			path: tests/Unit/Service/ForecastReportServiceTest.php
 
 		-
-			message: '#^Offset 1 does not exist on array\<string, App\\Model\\Reports\\ForecastReportWorklogData\>\.$#'
-			identifier: offsetAccess.notFound
-			count: 1
-			path: tests/Unit/Service/ForecastReportServiceTest.php
-
-		-
 			message: '#^Call to an undefined method App\\Repository\\IssueRepository\:\:expects\(\)\.$#'
 			identifier: method.notFound
 			count: 4
