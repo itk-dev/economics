@@ -98,6 +98,12 @@
             "symfony/flex": true,
             "symfony/runtime": true
         },
+        "audit": {
+            "ignore-abandoned": [
+                "doctrine/cache",
+                "doctrine/common"
+            ]
+        },
         "optimize-autoloader": true,
         "preferred-install": {
             "*": "dist"
