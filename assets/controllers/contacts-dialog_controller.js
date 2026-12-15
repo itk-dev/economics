@@ -7,22 +7,22 @@ import { Controller } from "@hotwired/stimulus";
  * nothing to fetch.
  */
 export default class extends Controller {
-    static targets = ["dialog"];
+  static targets = ["dialog"];
 
-    open() {
-        if (!this.dialogTarget.open) {
-            this.dialogTarget.showModal();
-        }
+  open() {
+    if (!this.dialogTarget.open) {
+      this.dialogTarget.showModal();
     }
+  }
 
-    close() {
-        this.dialogTarget.close();
-    }
+  close() {
+    this.dialogTarget.close();
+  }
 
-    /** A <dialog> click lands on the element itself only when the backdrop was hit. */
-    clickOutside(event) {
-        if (event.target === this.dialogTarget) {
-            this.close();
-        }
+  /** A <dialog> click lands on the element itself only when the backdrop was hit. */
+  clickOutside(event) {
+    if (event.target === this.dialogTarget) {
+      this.close();
     }
+  }
 }
