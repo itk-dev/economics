@@ -224,7 +224,7 @@ for each role (`admin@test.local` and friends) and the login helpers live in
 
 ## Stack
 
-PHP `>=8.3` (containers run `itkdev/php8.4-fpm`), Symfony `7.4.*` pinned via
+PHP `>=8.4` (containers run `itkdev/php8.4-fpm`), Symfony `7.4.*` pinned via
 `extra.symfony.require`, Doctrine ORM `^2.13`, Gedmo `^3.9`, `itk-dev/openid-connect-bundle ^4.0`,
 KnpPaginator `^6.1`, Webpack Encore with Stimulus and Tailwind, mPDF / PhpSpreadsheet / OpenSpout for
 exports, PHPUnit `^10.2`, PHPStan `^2.1`. MariaDB, with AMQP and Doctrine Messenger transports.
