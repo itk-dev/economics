@@ -3,434 +3,434 @@
 @tailwind utilities;
 
 @layer components {
-    .body {
-        @apply bg-white text-black dark:bg-gray-900 dark:text-white;
-    }
+  .body {
+    @apply bg-white text-black dark:bg-gray-900 dark:text-white;
+  }
 
-    select {
-        @apply cursor-pointer;
-    }
+  select {
+    @apply cursor-pointer;
+  }
 
-    .navigation-title {
-        @apply self-center text-xl font-semibold whitespace-nowrap dark:text-white;
-    }
+  .navigation-title {
+    @apply self-center text-xl font-semibold whitespace-nowrap dark:text-white;
+  }
 
-    .label {
-        @apply block mb-1 text-sm font-medium text-gray-900 dark:text-white;
-    }
+  .label {
+    @apply block mb-1 text-sm font-medium text-gray-900 dark:text-white;
+  }
 
-    .link {
-        @apply font-medium text-blue-600 dark:text-blue-500 hover:underline;
-    }
+  .link {
+    @apply font-medium text-blue-600 dark:text-blue-500 hover:underline;
+  }
 
-    .button {
-        @apply text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800;
-    }
+  .button {
+    @apply text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-blue-600 dark:hover:bg-blue-700 focus:outline-none dark:focus:ring-blue-800;
+  }
 
-    .button-danger {
-        @apply bg-red-600 hover:bg-red-700 focus:ring-red-400;
-    }
+  .button-danger {
+    @apply bg-red-600 hover:bg-red-700 focus:ring-red-400;
+  }
 
-    .button-secondary {
-        @apply text-gray-900 bg-transparent border border-gray-300 hover:bg-gray-100 focus:ring-gray-200 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700;
-    }
+  .button-secondary {
+    @apply text-gray-900 bg-transparent border border-gray-300 hover:bg-gray-100 focus:ring-gray-200 dark:text-white dark:border-gray-600 dark:hover:bg-gray-700 dark:focus:ring-gray-700;
+  }
 
-    /* A bare glyph button: the modal close, and a collection row's remove. */
-    .icon-button {
-        @apply w-8 h-8 shrink-0 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400;
-    }
+  /* A bare glyph button: the modal close, and a collection row's remove. */
+  .icon-button {
+    @apply w-8 h-8 shrink-0 rounded text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400;
+  }
 
-    .button-warning {
-        @apply bg-amber-600 hover:bg-amber-700 focus:ring-amber-400;
-    }
+  .button-warning {
+    @apply bg-amber-600 hover:bg-amber-700 focus:ring-amber-400;
+  }
 
-    .button-green {
-        @apply bg-green-600 hover:bg-green-700 focus:ring-green-400;
-    }
+  .button-green {
+    @apply bg-green-600 hover:bg-green-700 focus:ring-green-400;
+  }
 
-    .button.form-element {
-        @apply w-28 text-white bg-blue-700 border-blue-700 hover:bg-blue-800 hover:border-blue-800  dark:bg-blue-600 dark:hover:bg-blue-700 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none dark:focus:ring-blue-800;
-    }
+  .button.form-element {
+    @apply w-28 text-white bg-blue-700 border-blue-700 hover:bg-blue-800 hover:border-blue-800  dark:bg-blue-600 dark:hover:bg-blue-700 dark:border-blue-600 dark:hover:border-blue-700 focus:outline-none dark:focus:ring-blue-800;
+  }
 
-    .bottom-actions {
-        @apply p-5 m-5 text-right flex items-center space-x-5 justify-end;
-    }
+  .bottom-actions {
+    @apply p-5 m-5 text-right flex items-center space-x-5 justify-end;
+  }
 
-    .actions-right {
-        @apply mt-5 text-right flex items-center space-x-5 justify-end;
-    }
+  .actions-right {
+    @apply mt-5 text-right flex items-center space-x-5 justify-end;
+  }
 
-    .info-block {
-        @apply mr-5 mb-3;
-    }
+  .info-block {
+    @apply mr-5 mb-3;
+  }
 
-    .text-bold {
-        @apply font-bold;
-    }
+  .text-bold {
+    @apply font-bold;
+  }
 
-    .text-faded {
-        @apply text-gray-800/75 dark:text-gray-200/75;
-    }
+  .text-faded {
+    @apply text-gray-800/75 dark:text-gray-200/75;
+  }
 
-    .grid-split {
-        @apply grid gap-12 md:grid-cols-2;
-    }
+  .grid-split {
+    @apply grid gap-12 md:grid-cols-2;
+  }
 
-    .grid-split-2 {
-        @apply grid md:grid-cols-2 gap-4;
-    }
+  .grid-split-2 {
+    @apply grid md:grid-cols-2 gap-4;
+  }
 
-    .list-group {
-        @apply w-full p-4 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white;
-    }
+  .list-group {
+    @apply w-full p-4 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white;
+  }
 
-    .margin-bottom {
-        @apply mb-5;
-    }
+  .margin-bottom {
+    @apply mb-5;
+  }
 
-    .list-group-item {
-        @apply w-full px-4 py-2;
-    }
+  .list-group-item {
+    @apply w-full px-4 py-2;
+  }
 
-    .border-bottom {
-        @apply border-b border-gray-500;
-    }
+  .border-bottom {
+    @apply border-b border-gray-500;
+  }
 
-    .btn-primary {
-        @apply py-2 px-4 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75;
-    }
+  .btn-primary {
+    @apply py-2 px-4 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75;
+  }
 
-    .btn-success {
-        @apply py-2 px-4 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75;
-    }
+  .btn-success {
+    @apply py-2 px-4 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-400 focus:ring-opacity-75;
+  }
 
-    .btn-error {
-        @apply py-2 px-4 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-75;
-    }
+  .btn-error {
+    @apply py-2 px-4 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-75;
+  }
 
-    .btn-disabled {
-        @apply bg-gray-500 text-white font-bold py-2 px-4 rounded opacity-50 cursor-not-allowed;
-    }
+  .btn-disabled {
+    @apply bg-gray-500 text-white font-bold py-2 px-4 rounded opacity-50 cursor-not-allowed;
+  }
 
-    .form-label {
-        @apply block mt-2 mb-2 text-sm font-medium text-blue-900 dark:text-gray-900;
-    }
+  .form-label {
+    @apply block mt-2 mb-2 text-sm font-medium text-blue-900 dark:text-gray-900;
+  }
 
-    .form-row {
-        @apply mb-4;
-    }
+  .form-row {
+    @apply mb-4;
+  }
 
-    .form-element {
-        resize: none;
-        @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 mb-1;
-    }
+  .form-element {
+    resize: none;
+    @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 mb-1;
+  }
 
-    .help-text {
-        @apply text-gray-800/75 dark:text-gray-200/75 font-light text-xs;
-    }
+  .help-text {
+    @apply text-gray-800/75 dark:text-gray-200/75 font-light text-xs;
+  }
 
-    .form-checkbox {
-        @apply w-4 h-4 border border-gray-300 rounded bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800;
-    }
+  .form-checkbox {
+    @apply w-4 h-4 border border-gray-300 rounded bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800;
+  }
 
-    .form-element-wrapper {
-        @apply mb-4;
-    }
+  .form-element-wrapper {
+    @apply mb-4;
+  }
 
-    .form-help {
-        @apply mt-2 text-sm text-gray-500 dark:text-gray-400;
-    }
+  .form-help {
+    @apply mt-2 text-sm text-gray-500 dark:text-gray-400;
+  }
 
-    .page-title {
-        @apply my-6 text-4xl font-bold leading-none tracking-tight text-gray-800 md:text-5xl lg:text-6xl dark:text-white;
-    }
+  .page-title {
+    @apply my-6 text-4xl font-bold leading-none tracking-tight text-gray-800 md:text-5xl lg:text-6xl dark:text-white;
+  }
 
-    .hidden {
-        @apply invisible;
-    }
+  .hidden {
+    @apply invisible;
+  }
 
-    #report {
-        @apply grid gap-3 mb-6 md:grid-cols-5;
-    }
+  #report {
+    @apply grid gap-3 mb-6 md:grid-cols-5;
+  }
 
-    #hour_report {
-        @apply grid gap-3 mb-6 md:grid-cols-6;
-    }
+  #hour_report {
+    @apply grid gap-3 mb-6 md:grid-cols-6;
+  }
 
-    #cybersecurity_report {
-        @apply grid gap-3 mb-6 md:grid-cols-6;
-    }
+  #cybersecurity_report {
+    @apply grid gap-3 mb-6 md:grid-cols-6;
+  }
 
-    .form-default {
-        @apply grid gap-3 mb-6 md:grid-cols-6;
-    }
+  .form-default {
+    @apply grid gap-3 mb-6 md:grid-cols-6;
+  }
 
-    .form-default > div {
-        @apply flex flex-col justify-end;
-    }
+  .form-default > div {
+    @apply flex flex-col justify-end;
+  }
 
-    #report > div,
-    #hour_report > div {
-        @apply flex flex-col;
-    }
+  #report > div,
+  #hour_report > div {
+    @apply flex flex-col;
+  }
 
-    .worklogs-filter-form {
-        @apply grid gap-3 mb-6 md:grid-cols-4;
-    }
-    .action-button > span:not(.hidden) > svg,
-    .subscribe-button > span:not(.hidden) > svg {
-        margin: auto;
-        animation: spin 2s linear infinite;
-    }
+  .worklogs-filter-form {
+    @apply grid gap-3 mb-6 md:grid-cols-4;
+  }
+  .action-button > span:not(.hidden) > svg,
+  .subscribe-button > span:not(.hidden) > svg {
+    margin: auto;
+    animation: spin 2s linear infinite;
+  }
 
-    @keyframes spin {
-        0% {
-            transform: rotate(0deg);
-        }
-        100% {
-            transform: rotate(360deg);
-        }
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
     }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
 
-    .choices__list--dropdown .choices__item--selectable {
-        padding: 1em !important;
-    }
+  .choices__list--dropdown .choices__item--selectable {
+    padding: 1em !important;
+  }
 
-    .subheading {
-        @apply font-medium leading-tight text-2xl mt-5 mb-5;
-    }
-    .hour-report-submit {
-        @apply mt-6;
-    }
-    .label.required::after {
-        content: "*";
-        @apply text-red-500 ml-1;
-    }
-    /*
+  .subheading {
+    @apply font-medium leading-tight text-2xl mt-5 mb-5;
+  }
+  .hour-report-submit {
+    @apply mt-6;
+  }
+  .label.required::after {
+    content: "*";
+    @apply text-red-500 ml-1;
+  }
+  /*
     ** Alerts
     */
 
-    .alert-info {
-        @apply p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-300 dark:border-blue-800;
-    }
+  .alert-info {
+    @apply p-4 mb-4 text-sm text-blue-800 border border-blue-300 rounded-lg bg-blue-50 dark:bg-gray-800 dark:text-blue-300 dark:border-blue-800;
+  }
 
-    .alert-warning {
-        @apply p-4 mb-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800;
-    }
+  .alert-warning {
+    @apply p-4 mb-4 text-sm text-yellow-800 border border-yellow-300 rounded-lg bg-yellow-50 dark:bg-gray-800 dark:text-yellow-300 dark:border-yellow-800;
+  }
 
-    .alert-danger {
-        @apply p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 dark:border-red-800;
-    }
+  .alert-danger {
+    @apply p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400 dark:border-red-800;
+  }
 
-    /*
+  /*
     ** Tables
     */
 
-    .table-export td,
-    .table-export tr {
-        border: 1px solid gray;
-        padding: 5px;
-    }
+  .table-export td,
+  .table-export tr {
+    border: 1px solid gray;
+    padding: 5px;
+  }
 
-    .table {
-        @apply w-full text-sm text-left border-collapse;
-    }
+  .table {
+    @apply w-full text-sm text-left border-collapse;
+  }
 
-    .table-th {
-        @apply px-6 py-3 text-xs uppercase text-gray-700 dark:text-gray-400  border-b border-gray-500 dark:border-gray-300;
-    }
+  .table-th {
+    @apply px-6 py-3 text-xs uppercase text-gray-700 dark:text-gray-400  border-b border-gray-500 dark:border-gray-300;
+  }
 
-    .table-td {
-        @apply px-6 py-4;
-    }
+  .table-td {
+    @apply px-6 py-4;
+  }
 
-    .table-tr {
-        @apply border-b border-gray-300 dark:border-gray-600;
-    }
+  .table-tr {
+    @apply border-b border-gray-300 dark:border-gray-600;
+  }
 
-    .table-tr-alt {
-        @apply bg-gray-50 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-600;
-    }
+  .table-tr-alt {
+    @apply bg-gray-50 dark:bg-gray-800 border-b border-gray-300 dark:border-gray-600;
+  }
 
-    .table-tr-disabled {
-        @apply text-gray-500 dark:text-gray-300 bg-gray-300 dark:bg-gray-600;
-    }
+  .table-tr-disabled {
+    @apply text-gray-500 dark:text-gray-300 bg-gray-300 dark:bg-gray-600;
+  }
 
-    .table-tr-disabled-alt {
-        @apply bg-amber-500/75 border-amber-600/75 border-b dark:bg-amber-500/75 dark:border-amber-400/75 text-white;
-    }
+  .table-tr-disabled-alt {
+    @apply bg-amber-500/75 border-amber-600/75 border-b dark:bg-amber-500/75 dark:border-amber-400/75 text-white;
+  }
 
-    /*
+  /*
     ** Pagination
     */
 
-    .pagination-ul {
-        @apply inline-flex -space-x-px;
-    }
+  .pagination-ul {
+    @apply inline-flex -space-x-px;
+  }
 
-    .pagination-ul li:first-child a {
-        @apply rounded-l-lg;
-    }
+  .pagination-ul li:first-child a {
+    @apply rounded-l-lg;
+  }
 
-    .pagination-ul li:last-child a {
-        @apply rounded-r-lg;
-    }
+  .pagination-ul li:last-child a {
+    @apply rounded-r-lg;
+  }
 
-    .pagination-item {
-        @apply px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white;
-    }
+  .pagination-item {
+    @apply px-3 py-2 ml-0 leading-tight text-gray-500 bg-white border border-gray-300 hover:bg-gray-100 hover:text-gray-700 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white;
+  }
 
-    .pagination-current {
-        @apply px-3 py-2 text-blue-600 border border-gray-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white;
-    }
+  .pagination-current {
+    @apply px-3 py-2 text-blue-600 border border-gray-300 bg-blue-50 hover:bg-blue-100 hover:text-blue-700 dark:border-gray-700 dark:bg-gray-700 dark:text-white;
+  }
 
-    .sorted {
-        @apply underline;
-    }
+  .sorted {
+    @apply underline;
+  }
 
-    .card {
-        @apply max-w-sm p-6 bg-white border border-gray-300 rounded-lg dark:bg-gray-800 dark:border-gray-700;
-    }
+  .card {
+    @apply max-w-sm p-6 bg-white border border-gray-300 rounded-lg dark:bg-gray-800 dark:border-gray-700;
+  }
 
-    .card-header {
-        @apply mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white;
-    }
+  .card-header {
+    @apply mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white;
+  }
 
-    .card-text {
-        @apply mb-3 font-normal text-gray-700 dark:text-gray-400;
-    }
+  .card-text {
+    @apply mb-3 font-normal text-gray-700 dark:text-gray-400;
+  }
 
-    .card-link {
-        @apply inline-flex place-content-center px-3 py-2 pb-2.5 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800;
-    }
+  .card-link {
+    @apply inline-flex place-content-center px-3 py-2 pb-2.5 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800;
+  }
 
-    .grid-split-three {
-        @apply grid gap-12 md:grid-cols-3;
-    }
+  .grid-split-three {
+    @apply grid gap-12 md:grid-cols-3;
+  }
 
-    /*
+  /*
     ** Modal
     **
     ** Both <dialog>s in the app share this shell. One horizontal padding, px-6,
     ** that the header, the body and a table's outer cells all line up on.
     */
 
-    /* p-0 is load-bearing: it kills the user agent's dialog { padding: 1em }.
+  /* p-0 is load-bearing: it kills the user agent's dialog { padding: 1em }.
        text-left because a dialog nested in a table cell inherits its alignment. */
-    .modal {
-        @apply w-11/12 max-w-2xl p-0 rounded-lg text-left bg-white text-black dark:bg-gray-900 dark:text-white backdrop:bg-black/50;
-    }
+  .modal {
+    @apply w-11/12 max-w-2xl p-0 rounded-lg text-left bg-white text-black dark:bg-gray-900 dark:text-white backdrop:bg-black/50;
+  }
 
-    /* Written as .modal.modal-wide so it wins on specificity, not source order. */
-    .modal.modal-wide {
-        @apply max-w-6xl;
-    }
+  /* Written as .modal.modal-wide so it wins on specificity, not source order. */
+  .modal.modal-wide {
+    @apply max-w-6xl;
+  }
 
-    .modal-header {
-        @apply flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-300 dark:border-gray-600;
-    }
+  .modal-header {
+    @apply flex items-center justify-between gap-4 px-6 py-4 border-b border-gray-300 dark:border-gray-600;
+  }
 
-    .modal-title {
-        @apply text-xl font-semibold;
-    }
+  .modal-title {
+    @apply text-xl font-semibold;
+  }
 
-    .modal-body {
-        @apply px-6 py-4;
-    }
+  .modal-body {
+    @apply px-6 py-4;
+  }
 
-    /* For a body that is nothing but a table. No horizontal padding of its own:
+  /* For a body that is nothing but a table. No horizontal padding of its own:
        .table-td already pads px-6, so the columns line up with the title above
        while the zebra stripe runs the full width of the modal — zeroing the
        outer cells instead would line the columns up but leave the text sitting
        on the edge of its own stripe. */
-    .modal-body-table {
-        @apply py-2 overflow-x-auto;
-    }
+  .modal-body-table {
+    @apply py-2 overflow-x-auto;
+  }
 
-    /* Both .table-tr and .table-tr-alt carry a bottom rule, which on the last
+  /* Both .table-tr and .table-tr-alt carry a bottom rule, which on the last
        row draws a line floating just above the modal's own edge. */
-    .modal-body-table tbody tr:last-child {
-        @apply border-b-0;
-    }
+  .modal-body-table tbody tr:last-child {
+    @apply border-b-0;
+  }
 
-    /* The selected-tag look from the roles widget, for a read-only list outside
+  /* The selected-tag look from the roles widget, for a read-only list outside
        a Choices container — the .selections rules below never reach it. Values
        taken from choices.scss, but break-words rather than its break-all: a
        role name is short, and a mid-word break reads as a typo. */
-    .tag-list {
-        @apply flex flex-wrap gap-1;
-    }
+  .tag-list {
+    @apply flex flex-wrap gap-1;
+  }
 
-    .tag {
-        @apply inline-block align-middle px-2.5 py-1 rounded-full border text-xs font-medium break-words bg-gray-200 text-gray-900 border-gray-300 dark:bg-gray-600 dark:text-white dark:border-gray-500;
-    }
+  .tag {
+    @apply inline-block align-middle px-2.5 py-1 rounded-full border text-xs font-medium break-words bg-gray-200 text-gray-900 border-gray-300 dark:bg-gray-600 dark:text-white dark:border-gray-500;
+  }
 
-    .form-choices .choices {
-        @apply m-0;
-    }
+  .form-choices .choices {
+    @apply m-0;
+  }
 
-    .form-choices .choices__inner {
-        @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 mb-1;
-    }
+  .form-choices .choices__inner {
+    @apply bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500 mb-1;
+  }
 
-    .form-choices .choices__list--single {
-        @apply p-0;
-    }
+  .form-choices .choices__list--single {
+    @apply p-0;
+  }
 
-    .form-choices .choices__list--dropdown.is-active {
-        @apply text-white bg-gray-50 border border-gray-300 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500;
-    }
+  .form-choices .choices__list--dropdown.is-active {
+    @apply text-white bg-gray-50 border border-gray-300 text-gray-900 text-sm focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500;
+  }
 
-    .form-choices input.choices__input.choices__input--cloned {
-        @apply text-white bg-gray-50 border border-gray-300 text-gray-900 text-sm dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white;
-    }
+  .form-choices input.choices__input.choices__input--cloned {
+    @apply text-white bg-gray-50 border border-gray-300 text-gray-900 text-sm dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white;
+  }
 
-    .form-choices .choices[data-type*="select-one"]::after {
-        @apply dark:border-t-gray-500;
-    }
+  .form-choices .choices[data-type*="select-one"]::after {
+    @apply dark:border-t-gray-500;
+  }
 
-    .toggle-text {
-        @apply ml-3 text-sm font-medium text-gray-900 dark:text-gray-300;
-    }
+  .toggle-text {
+    @apply ml-3 text-sm font-medium text-gray-900 dark:text-gray-300;
+  }
 
-    .toggle-label {
-        @apply relative inline-flex items-center cursor-pointer select-none;
-    }
+  .toggle-label {
+    @apply relative inline-flex items-center cursor-pointer select-none;
+  }
 
-    .form-row.select-none {
-        @apply flex flex-row-reverse justify-end items-center gap-1;
-    }
+  .form-row.select-none {
+    @apply flex flex-row-reverse justify-end items-center gap-1;
+  }
 
-    .form-row.select-none .label {
-        @apply mb-0;
-    }
+  .form-row.select-none .label {
+    @apply mb-0;
+  }
 
-    /* Cards, not a column: a handful of contacts is otherwise a long scroll.
+  /* Cards, not a column: a handful of contacts is otherwise a long scroll.
        The collection container is a plain div the Stimulus controller appends
        to, so the grid adds no wrapper of its own. */
-    .service-agreement-contacts {
-        @apply grid gap-4 mt-4 md:grid-cols-2 xl:grid-cols-3;
-    }
+  .service-agreement-contacts {
+    @apply grid gap-4 mt-4 md:grid-cols-2 xl:grid-cols-3;
+  }
 
-    /* relative so the remove button can sit in the corner; the grid gap does
+  /* relative so the remove button can sit in the corner; the grid gap does
        the spacing a margin used to. */
-    .service-agreement-contact {
-        @apply relative p-4 rounded-lg border border-gray-300 dark:border-gray-600;
-    }
+  .service-agreement-contact {
+    @apply relative p-4 rounded-lg border border-gray-300 dark:border-gray-600;
+  }
 
-    /* The remove button no longer sits under the last field, so that field's
+  /* The remove button no longer sits under the last field, so that field's
        bottom margin is dead space on top of the card's own padding. */
-    .service-agreement-contact .form-row:last-of-type {
-        @apply mb-0;
-    }
+  .service-agreement-contact .form-row:last-of-type {
+    @apply mb-0;
+  }
 
-    /* Room for the remove button in the corner. On the label only — on the row
+  /* Room for the remove button in the corner. On the label only — on the row
        it would shorten the input under it as well. */
-    .service-agreement-contact .form-row:first-of-type .label {
-        @apply pr-8;
-    }
+  .service-agreement-contact .form-row:first-of-type .label {
+    @apply pr-8;
+  }
 
-    /* The "add as a new role" row under the role dropdown. p-4 to match the
+  /* The "add as a new role" row under the role dropdown. p-4 to match the
        items above it, which carry `padding: 1em !important`.
 
        It paints its own background: the row sits inside .choices__list--dropdown
@@ -438,187 +438,187 @@
        falls through to the vendor's white. No display utility either — the
        controller toggles the `hidden` attribute, and a display declared in this
        layer would beat preflight's [hidden] { display: none }. */
-    .tags-add-hint {
-        @apply p-4 text-sm font-medium cursor-pointer border-t border-gray-300 bg-gray-50 text-blue-700 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-blue-400 dark:hover:bg-gray-600;
-    }
+  .tags-add-hint {
+    @apply p-4 text-sm font-medium cursor-pointer border-t border-gray-300 bg-gray-50 text-blue-700 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-blue-400 dark:hover:bg-gray-600;
+  }
 
-    .selections .choices__list .choices__input {
-        @apply text-black dark:text-white;
-    }
+  .selections .choices__list .choices__input {
+    @apply text-black dark:text-white;
+  }
 
-    .selections .choices__input--cloned {
-        @apply bg-transparent dark:bg-transparent text-black dark:text-white border-0 shadow-none focus:ring-0 focus:border-transparent focus:outline-none;
-    }
+  .selections .choices__input--cloned {
+    @apply bg-transparent dark:bg-transparent text-black dark:text-white border-0 shadow-none focus:ring-0 focus:border-transparent focus:outline-none;
+  }
 
-    .selections .choices__inner {
-        @apply border border-gray-300 dark:border-gray-600 rounded-lg text-sm;
-    }
+  .selections .choices__inner {
+    @apply border border-gray-300 dark:border-gray-600 rounded-lg text-sm;
+  }
 
-    .selections .choices.is-focused .choices__inner,
-    .selections .choices.is-open .choices__inner {
-        @apply ring-1 ring-blue-500 border-blue-500 dark:ring-blue-500 dark:border-blue-500;
-    }
+  .selections .choices.is-focused .choices__inner,
+  .selections .choices.is-open .choices__inner {
+    @apply ring-1 ring-blue-500 border-blue-500 dark:ring-blue-500 dark:border-blue-500;
+  }
 
-    .selections .choices__inner,
-    .selections .choices__list {
-        @apply dark:bg-gray-700 dark:text-white bg-gray-50 text-black;
-    }
+  .selections .choices__inner,
+  .selections .choices__list {
+    @apply dark:bg-gray-700 dark:text-white bg-gray-50 text-black;
+  }
 
-    .selections .choices.is-disabled .choices__inner,
-    .selections .choices.is-disabled .choices__list {
-        @apply dark:bg-gray-600 dark:text-white bg-gray-50 text-black;
-    }
+  .selections .choices.is-disabled .choices__inner,
+  .selections .choices.is-disabled .choices__list {
+    @apply dark:bg-gray-600 dark:text-white bg-gray-50 text-black;
+  }
 
-    .selections .choices__item--choice {
-        @apply dark:bg-gray-700 dark:text-white bg-gray-50 text-black;
-    }
+  .selections .choices__item--choice {
+    @apply dark:bg-gray-700 dark:text-white bg-gray-50 text-black;
+  }
 
-    .selections .choices__list--multiple .choices__item {
-        @apply bg-blue-600 border-blue-600 text-white;
-    }
+  .selections .choices__list--multiple .choices__item {
+    @apply bg-blue-600 border-blue-600 text-white;
+  }
 
-    .selections
-        .choices__item.choices__item--choice.choices__item--selectable.is-highlighted {
-        @apply dark:bg-gray-800 dark:text-white bg-gray-200 text-black;
-    }
+  .selections
+    .choices__item.choices__item--choice.choices__item--selectable.is-highlighted {
+    @apply dark:bg-gray-800 dark:text-white bg-gray-200 text-black;
+  }
 
-    .selections .choices__list--multiple .choices__item {
-        @apply bg-gray-200 text-gray-900 border-gray-300 dark:bg-gray-600 dark:text-white dark:border-gray-500;
-    }
+  .selections .choices__list--multiple .choices__item {
+    @apply bg-gray-200 text-gray-900 border-gray-300 dark:bg-gray-600 dark:text-white dark:border-gray-500;
+  }
 
-    .selections .choices__list--multiple .choices__item .choices__button {
-        @apply border-l border-gray-300 dark:border-gray-500 opacity-60 hover:opacity-100;
-    }
+  .selections .choices__list--multiple .choices__item .choices__button {
+    @apply border-l border-gray-300 dark:border-gray-500 opacity-60 hover:opacity-100;
+  }
 
-    .planning-svg {
-        width: 16px;
-    }
+  .planning-svg {
+    width: 16px;
+  }
 
-    .planning-hidden-svg {
-        width: 16px;
-        display: inline-block;
-        margin-left: 10px;
-    }
+  .planning-hidden-svg {
+    width: 16px;
+    display: inline-block;
+    margin-left: 10px;
+  }
 
-    .planning-form {
-        @apply flex gap-3 mb-3;
-    }
+  .planning-form {
+    @apply flex gap-3 mb-3;
+  }
 
-    .sticky-actions {
-        @apply sticky bottom-0 flex flex-wrap items-center gap-5 px-6 py-4 bg-white text-black dark:bg-gray-900 dark:text-white border-t border-gray-300 dark:border-gray-600;
-    }
+  .sticky-actions {
+    @apply sticky bottom-0 flex flex-wrap items-center gap-5 px-6 py-4 bg-white text-black dark:bg-gray-900 dark:text-white border-t border-gray-300 dark:border-gray-600;
+  }
 
-    .sticky-actions-sums {
-        @apply flex flex-wrap items-center gap-5 ml-auto;
-    }
+  .sticky-actions-sums {
+    @apply flex flex-wrap items-center gap-5 ml-auto;
+  }
 
-    .comma-list span:after {
-        content: ",";
-    }
+  .comma-list span:after {
+    content: ",";
+  }
 
-    .comma-list span:last-child:after {
-        content: "";
-    }
+  .comma-list span:last-child:after {
+    content: "";
+  }
 
-    /*
+  /*
     ** Navigation
     */
 
-    .navigation-item {
-        @apply flex items-center p-2 text-base font-normal rounded-lg hover:bg-gray-100 hover:dark:bg-gray-500 cursor-pointer;
-    }
+  .navigation-item {
+    @apply flex items-center p-2 text-base font-normal rounded-lg hover:bg-gray-100 hover:dark:bg-gray-500 cursor-pointer;
+  }
 
-    .navigation-item.current {
-        @apply bg-gray-100 dark:bg-gray-500 text-gray-600 dark:text-gray-900;
-    }
+  .navigation-item.current {
+    @apply bg-gray-100 dark:bg-gray-500 text-gray-600 dark:text-gray-900;
+  }
 
-    .navigation-item + .navigation-item-submenu {
-        @apply hidden overflow-hidden;
-    }
+  .navigation-item + .navigation-item-submenu {
+    @apply hidden overflow-hidden;
+  }
 
-    .navigation-item-submenu.shown {
-        @apply flex flex-col visible pt-1 gap-y-1 pl-5;
-    }
+  .navigation-item-submenu.shown {
+    @apply flex flex-col visible pt-1 gap-y-1 pl-5;
+  }
 
-    .collapsible:has(+ .navigation-item-submenu):after {
-        content: "▲";
-        @apply pr-4 text-xs;
-    }
+  .collapsible:has(+ .navigation-item-submenu):after {
+    content: "▲";
+    @apply pr-4 text-xs;
+  }
 
-    .collapsible:has(+ .navigation-item-submenu.shown):after {
-        content: "▼";
-        @apply pr-4 text-xs;
+  .collapsible:has(+ .navigation-item-submenu.shown):after {
+    content: "▼";
+    @apply pr-4 text-xs;
+  }
+  .loading {
+    position: relative;
+  }
+  .loading::before {
+    content: "";
+    z-index: 999;
+    @apply bg-white dark:bg-gray-900 absolute w-full h-full top-0 left-0;
+  }
+  .loading::after {
+    content: "Loading...";
+    @apply text-white absolute top-0 left-0;
+    z-index: 9999;
+    left: 0;
+  }
+  .subscribe-button:not([data-frequencies]):before,
+  .subscribe-button[data-frequencies=""]:before {
+    display: none;
+  }
+  .subscribe-button:before {
+    @apply absolute left-0 w-full text-sm text-right pointer-events-none dark:text-white;
+    content: "Subscribed " attr(data-frequencies);
+    top: -20px;
+  }
+  .subscribe-button svg {
+    display: inline-block;
+  }
+  .subscription-details {
+    @apply w-80;
+  }
+  .subscription-details div {
+    @apply flex justify-between mb-1;
+  }
+  .subscription-details div span:last-child {
+    @apply text-right;
+    max-width: 200px;
+  }
+  .double-number-container {
+    span {
+      max-width: 47px;
     }
-    .loading {
-        position: relative;
+    span:last-child {
+      cursor: help;
     }
-    .loading::before {
-        content: "";
-        z-index: 999;
-        @apply bg-white dark:bg-gray-900 absolute w-full h-full top-0 left-0;
-    }
-    .loading::after {
-        content: "Loading...";
-        @apply text-white absolute top-0 left-0;
-        z-index: 9999;
-        left: 0;
-    }
-    .subscribe-button:not([data-frequencies]):before,
-    .subscribe-button[data-frequencies=""]:before {
-        display: none;
-    }
-    .subscribe-button:before {
-        @apply absolute left-0 w-full text-sm text-right pointer-events-none dark:text-white;
-        content: "Subscribed " attr(data-frequencies);
-        top: -20px;
-    }
-    .subscribe-button svg {
-        display: inline-block;
-    }
-    .subscription-details {
-        @apply w-80;
-    }
-    .subscription-details div {
-        @apply flex justify-between mb-1;
-    }
-    .subscription-details div span:last-child {
-        @apply text-right;
-        max-width: 200px;
-    }
-    .double-number-container {
-        span {
-            max-width: 47px;
-        }
-        span:last-child {
-            cursor: help;
-        }
-    }
-    .highlight-column,
-    .highlight-row {
-        border: 1px solid #fff !important;
-    }
+  }
+  .highlight-column,
+  .highlight-row {
+    border: 1px solid #fff !important;
+  }
 
-    tr[data-toggle-parent-child-target="child"]:not(.hidden)
-        + tr[data-toggle-parent-child-target="parent"]
-        > td,
-    tr[data-toggle-parent-child-target="child"]:not(.hidden)
-        + tr[data-toggle-parent-child-target="parent"]
-        > th {
-        border-top: 1px solid #fff;
-    }
+  tr[data-toggle-parent-child-target="child"]:not(.hidden)
+    + tr[data-toggle-parent-child-target="parent"]
+    > td,
+  tr[data-toggle-parent-child-target="child"]:not(.hidden)
+    + tr[data-toggle-parent-child-target="parent"]
+    > th {
+    border-top: 1px solid #fff;
+  }
 
-    .select-none {
-        user-select: none;
-    }
-    .service_agreement_filter > div.form-default {
-        grid-template-columns: repeat(8, minmax(0, 1fr));
-    }
+  .select-none {
+    user-select: none;
+  }
+  .service_agreement_filter > div.form-default {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
 
-    .checkbox-inline-group {
-        @apply flex items-center;
-    }
+  .checkbox-inline-group {
+    @apply flex items-center;
+  }
 
-    .checkbox-inline-group label {
-        @apply mr-4 ml-1 text-sm font-medium text-gray-900 dark:text-white select-none cursor-pointer;
-    }
+  .checkbox-inline-group label {
+    @apply mr-4 ml-1 text-sm font-medium text-gray-900 dark:text-white select-none cursor-pointer;
+  }
 }
